@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Anjal Niroula — Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Outfit:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0b1628;--navy-mid:#112040;--navy-light:#1a3260;--navy-soft:#243756;
+  --gold:#c9a84c;--gold-light:#e8c97a;--gold-pale:#f5e9c8;
+  --cream:#faf7f0;--cream-dark:#f0ead8;
+  --ink:#0b1628;--ink-2:#3a4f6e;--ink-3:#7a92b0;
+  --border-gold:rgba(201,168,76,0.25);--border-navy:rgba(11,22,40,0.12);
+  --mono:'DM Mono',monospace;--serif:'Cormorant Garamond',serif;--sans:'Outfit',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+.cursor-glow{position:fixed;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,0.06) 0%,transparent 70%);pointer-events:none;z-index:0;transform:translate(-50%,-50%);transition:left 0.8s ease,top 0.8s ease}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1.5rem,5vw,5rem);height:72px;background:rgba(250,247,240,0.93);backdrop-filter:blur(16px);border-bottom:1px solid var(--border-gold)}
+.nav-logo{font-family:var(--serif);font-size:1.45rem;font-weight:400;color:var(--navy);text-decoration:none;letter-spacing:0.02em}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-size:11px;font-weight:400;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;transition:color 0.2s;font-family:var(--mono)}
+.nav-links a:hover{color:var(--gold)}
+.nav-btn{font-size:11px;font-weight:400;letter-spacing:0.12em;text-transform:uppercase;font-family:var(--mono);color:var(--navy);text-decoration:none;padding:0.55rem 1.35rem;border:1px solid var(--border-gold);border-radius:2px;transition:all 0.25s;background:transparent}
+.nav-btn:hover{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+
+/* HERO */
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:100px clamp(1.5rem,5vw,5rem) 4rem;position:relative;overflow:hidden;gap:3rem}
+.hero-bg{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.hero-left{position:relative;z-index:2}
+.hero-right{position:relative;z-index:2;display:flex;justify-content:center;align-items:center}
+.hero-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:1.75rem;display:flex;align-items:center;gap:12px}
+.hero-eyebrow::before{content:'';display:inline-block;width:32px;height:1px;background:var(--gold)}
+.hero-h1{font-family:var(--serif);font-size:clamp(3rem,6vw,5.8rem);font-weight:300;line-height:1.04;letter-spacing:-0.01em;color:var(--navy);margin-bottom:1.75rem}
+.hero-h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:15px;color:var(--ink-2);font-weight:300;max-width:460px;line-height:1.85;margin-bottom:2.75rem}
+.cta-row{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:0.85rem 1.75rem;font-size:11px;font-weight:400;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;font-family:var(--mono);transition:all 0.25s;cursor:pointer;border:none;border-radius:2px}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--navy);border:1px solid var(--border-navy)}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.hero-graphic-wrap{width:clamp(260px,38vw,460px);height:clamp(260px,38vw,460px);position:relative}
+
+/* SECTIONS */
+.section{padding:clamp(5rem,9vw,8rem) clamp(1.5rem,5vw,5rem);position:relative}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-label{font-family:var(--mono);font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:3rem;display:flex;align-items:center;gap:12px}
+.section-label::after{content:'';display:block;height:1px;background:var(--border-gold);width:60px}
+
+/* ABOUT */
+#about{background:var(--navy);overflow:hidden}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-h2{font-family:var(--serif);font-size:clamp(2.2rem,4vw,3.6rem);font-weight:300;line-height:1.15;letter-spacing:-0.01em;color:var(--white, #fff);margin-bottom:1.75rem}
+.about-h2 em{font-style:italic;color:var(--gold)}
+.about-p{color:rgba(255,255,255,0.58);font-weight:300;line-height:1.9;font-size:15px;margin-bottom:1.1rem}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(201,168,76,0.2);border:1px solid rgba(201,168,76,0.2);border-radius:4px;overflow:hidden}
+.stat-box{background:var(--navy-mid);padding:2rem 1.5rem}
+.stat-num{font-family:var(--serif);font-size:3rem;font-weight:300;color:var(--gold);line-height:1;margin-bottom:6px}
+.stat-lbl{font-size:10px;font-family:var(--mono);letter-spacing:0.1em;color:rgba(255,255,255,0.35)}
+
+/* ── SKILLS — now CREAM (was navy-mid) ── */
+#skills{background:var(--cream)}
+.skills-h2{font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);font-weight:300;color:var(--navy);letter-spacing:-0.01em;margin-bottom:3.5rem}
+.skills-wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--border-navy);border:1px solid var(--border-navy);border-radius:4px;overflow:hidden}
+.skill-col{background:#fff;padding:2rem 1.75rem}
+.skill-col-title{font-family:var(--mono);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border-gold)}
+.skill-col ul{list-style:none;display:flex;flex-direction:column;gap:0.75rem}
+.skill-col li{font-size:14px;color:var(--ink-2);font-weight:300;display:flex;align-items:center;gap:10px}
+.skill-col li::before{content:'';display:block;width:3px;height:3px;border-radius:50%;background:var(--gold);opacity:0.8;flex-shrink:0}
+
+/* skill bars on cream — use dark text/ink colours */
+.skill-bar-label{fill:var(--ink-2)}
+.skill-bar-pct{fill:var(--gold)}
+.skill-bar-bg{fill:rgba(11,22,40,0.08)}
+
+/* ── CONTACT — now NAVY-MID (was cream) ── */
+#contact{background:var(--navy-mid);text-align:center}
+#contact .section-label{color:var(--gold)}
+.contact-card{max-width:720px;margin:0 auto;background:var(--cream);border-radius:8px;overflow:hidden;position:relative;border:1px solid var(--border-gold)}
+.contact-top{padding:4rem 3rem 3rem;position:relative;z-index:1}
+.contact-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem}
+.contact-h{font-family:var(--serif);font-size:clamp(2.5rem,5vw,4rem);font-weight:300;line-height:1.1;color:var(--navy);letter-spacing:-0.01em;margin-bottom:1rem}
+.contact-h em{font-style:italic;color:var(--gold)}
+.contact-sub{font-size:14px;color:var(--ink-2);font-weight:300;margin-bottom:2.5rem}
+.contact-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-navy{background:var(--navy);color:var(--cream)}
+.btn-navy:hover{background:var(--navy-mid)}
+.btn-outline-navy{background:transparent;color:var(--ink-2);border:1px solid var(--border-navy)}
+.btn-outline-navy:hover{border-color:var(--gold);color:var(--gold)}
+.contact-bar{background:rgba(201,168,76,0.08);border-top:1px solid var(--border-gold);padding:1.5rem 3rem;display:flex;justify-content:center;gap:3rem;flex-wrap:wrap}
+.contact-bar a{font-family:var(--mono);font-size:11px;letter-spacing:0.1em;color:var(--ink-3);text-decoration:none;text-transform:uppercase;transition:color 0.2s}
+.contact-bar a:hover{color:var(--gold)}
+
+footer{background:var(--navy);padding:2rem clamp(1.5rem,5vw,5rem);display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(201,168,76,0.14)}
+.footer-logo{font-family:var(--serif);font-size:1.1rem;color:rgba(255,255,255,0.38)}
+.footer-copy{font-family:var(--mono);font-size:10px;letter-spacing:0.1em;color:rgba(255,255,255,0.28)}
+
+.gold-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,0.4),transparent);max-width:1100px;margin:0 auto}
+
+/* Animations */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.85s ease,transform 0.85s ease}
+.reveal.up{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:0.1s}.reveal-delay-2{transition-delay:0.2s}.reveal-delay-3{transition-delay:0.32s}
+.hero-anim{opacity:0;animation:heroIn 0.9s ease forwards}
+.d1{animation-delay:0.15s}.d2{animation-delay:0.3s}.d3{animation-delay:0.45s}.d4{animation-delay:0.6s}.d5{animation-delay:0.75s}
+@keyframes heroIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes spinR{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+@keyframes float1{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes float2{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+@keyframes pulse{0%,100%{opacity:0.8;r:6}50%{opacity:0.4;r:8}}
+
+@media(max-width:900px){
+  #hero{grid-template-columns:1fr;text-align:center;padding-top:120px}
+  .hero-right{display:none}
+  .hero-sub{max-width:100%}
+  .hero-eyebrow{justify-content:center}
+  .cta-row{justify-content:center}
+  .about-grid{grid-template-columns:1fr;gap:3rem}
+  .skills-wrap{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+  .nav-btn{display:none}
+}
+@media(max-width:540px){
+  .skills-wrap{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor-glow" id="glow"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Anjal<span>.</span>Niroula</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-btn">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <svg width="100%" height="100%" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0">
+      <defs>
+        <radialGradient id="hg1" cx="75%" cy="40%" r="55%">
+          <stop offset="0%" stop-color="#c9a84c" stop-opacity="0.08"/>
+          <stop offset="100%" stop-color="#c9a84c" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="hg2" cx="5%" cy="85%" r="35%">
+          <stop offset="0%" stop-color="#0b1628" stop-opacity="0.06"/>
+          <stop offset="100%" stop-color="#0b1628" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="1400" height="900" fill="url(#hg1)"/>
+      <rect width="1400" height="900" fill="url(#hg2)"/>
+      <g stroke="#c9a84c" stroke-opacity="0.06" stroke-width="0.5">
+        <line x1="0" y1="150" x2="1400" y2="150"/><line x1="0" y1="300" x2="1400" y2="300"/>
+        <line x1="0" y1="450" x2="1400" y2="450"/><line x1="0" y1="600" x2="1400" y2="600"/>
+        <line x1="0" y1="750" x2="1400" y2="750"/>
+        <line x1="200" y1="0" x2="200" y2="900"/><line x1="400" y1="0" x2="400" y2="900"/>
+        <line x1="700" y1="0" x2="700" y2="900"/><line x1="1000" y1="0" x2="1000" y2="900"/>
+        <line x1="1200" y1="0" x2="1200" y2="900"/>
+      </g>
+      <line x1="750" y1="0" x2="1400" y2="650" stroke="#c9a84c" stroke-opacity="0.04" stroke-width="1"/>
+      <line x1="900" y1="0" x2="1400" y2="333" stroke="#c9a84c" stroke-opacity="0.03" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow hero-anim d1">Full-Stack Developer</div>
+    <h1 class="hero-h1 hero-anim d2">Crafting digital<br/>experiences<br/><em>with precision.</em></h1>
+    <p class="hero-sub hero-anim d3">I design and build robust, scalable web applications — from elegant interfaces to resilient backend systems. Every line of code is intentional.</p>
+    <div class="cta-row hero-anim d4">
+      <a href="#skills" class="btn btn-gold">View Skills &rarr;</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-right hero-anim d5">
+    <div class="hero-graphic-wrap">
+      <svg viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+        <defs>
+          <radialGradient id="orb1" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#c9a84c" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#c9a84c" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="orb2" cx="40%" cy="60%" r="50%">
+            <stop offset="0%" stop-color="#0b1628" stop-opacity="0.1"/>
+            <stop offset="100%" stop-color="#0b1628" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#c9a84c" stop-opacity="0.75"/>
+            <stop offset="50%" stop-color="#c9a84c" stop-opacity="0.12"/>
+            <stop offset="100%" stop-color="#c9a84c" stop-opacity="0.65"/>
+          </linearGradient>
+          <linearGradient id="cardG" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#112040"/>
+            <stop offset="100%" stop-color="#0b1628"/>
+          </linearGradient>
+          <filter id="glowf">
+            <feGaussianBlur stdDeviation="2.5" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <ellipse cx="240" cy="240" rx="228" ry="228" fill="url(#orb1)"/>
+        <ellipse cx="190" cy="290" rx="160" ry="160" fill="url(#orb2)"/>
+        <circle cx="240" cy="240" r="215" fill="none" stroke="url(#ringGrad)" stroke-width="0.7" stroke-dasharray="8 5" style="animation:spin 45s linear infinite;transform-origin:240px 240px"/>
+        <circle cx="240" cy="240" r="174" fill="none" stroke="#c9a84c" stroke-opacity="0.1" stroke-width="0.5"/>
+        <circle cx="240" cy="240" r="133" fill="none" stroke="#c9a84c" stroke-opacity="0.18" stroke-width="0.7" stroke-dasharray="4 9" style="animation:spinR 28s linear infinite;transform-origin:240px 240px"/>
+        <rect x="138" y="162" width="204" height="156" rx="10" fill="url(#cardG)"/>
+        <rect x="138" y="162" width="204" height="156" rx="10" fill="none" stroke="#c9a84c" stroke-opacity="0.32" stroke-width="0.75"/>
+        <rect x="138" y="162" width="204" height="32" rx="10" fill="#c9a84c" fill-opacity="0.12"/>
+        <rect x="138" y="184" width="204" height="10" fill="#c9a84c" fill-opacity="0.12"/>
+        <circle cx="160" cy="178" r="5" fill="#c9a84c" fill-opacity="0.65"/>
+        <circle cx="175" cy="178" r="5" fill="#c9a84c" fill-opacity="0.35"/>
+        <circle cx="190" cy="178" r="5" fill="#c9a84c" fill-opacity="0.15"/>
+        <rect x="156" y="208" width="58" height="5" rx="2" fill="#c9a84c" fill-opacity="0.55"/>
+        <rect x="156" y="221" width="104" height="4" rx="2" fill="rgba(255,255,255,0.14)"/>
+        <rect x="166" y="233" width="82" height="4" rx="2" fill="rgba(255,255,255,0.09)"/>
+        <rect x="166" y="245" width="94" height="4" rx="2" fill="rgba(255,255,255,0.07)"/>
+        <rect x="156" y="257" width="52" height="4" rx="2" fill="#c9a84c" fill-opacity="0.35"/>
+        <rect x="156" y="269" width="112" height="4" rx="2" fill="rgba(255,255,255,0.1)"/>
+        <rect x="166" y="281" width="68" height="4" rx="2" fill="rgba(255,255,255,0.06)"/>
+        <rect x="156" y="293" width="88" height="4" rx="2" fill="#c9a84c" fill-opacity="0.2"/>
+        <rect x="156" y="305" width="44" height="4" rx="2" fill="rgba(255,255,255,0.08)"/>
+        <g style="animation:spin 22s linear infinite;transform-origin:240px 240px">
+          <circle cx="240" cy="26" r="6.5" fill="#c9a84c" fill-opacity="0.9" filter="url(#glowf)"/>
+          <circle cx="240" cy="454" r="4" fill="#c9a84c" fill-opacity="0.45"/>
+        </g>
+        <g style="animation:spinR 16s linear infinite;transform-origin:240px 240px">
+          <circle cx="66" cy="240" r="5" fill="#c9a84c" fill-opacity="0.7"/>
+          <circle cx="414" cy="240" r="3.5" fill="#c9a84c" fill-opacity="0.4"/>
+        </g>
+        <g style="animation:spin 33s linear infinite;transform-origin:240px 240px">
+          <circle cx="392" cy="88" r="4.5" fill="#c9a84c" fill-opacity="0.6"/>
+          <circle cx="88" cy="392" r="3" fill="#c9a84c" fill-opacity="0.32"/>
+        </g>
+        <g stroke="#c9a84c" stroke-opacity="0.28" stroke-width="1.2" fill="none">
+          <polyline points="28,28 28,52 52,52"/>
+          <polyline points="452,28 452,52 428,52"/>
+          <polyline points="28,452 28,428 52,428"/>
+          <polyline points="452,452 452,428 428,428"/>
+        </g>
+        <g style="animation:float1 6s ease-in-out infinite">
+          <rect x="18" y="168" width="74" height="28" rx="4" fill="white" fill-opacity="0.92"/>
+          <text x="55" y="186" font-family="'DM Mono',monospace" font-size="10" fill="#0b1628" text-anchor="middle">React</text>
+        </g>
+        <g style="animation:float2 7.5s ease-in-out infinite">
+          <rect x="384" y="126" width="76" height="28" rx="4" fill="white" fill-opacity="0.92"/>
+          <text x="422" y="144" font-family="'DM Mono',monospace" font-size="10" fill="#0b1628" text-anchor="middle">Python</text>
+        </g>
+        <g style="animation:float1 5.5s ease-in-out infinite 1.2s">
+          <rect x="372" y="336" width="72" height="28" rx="4" fill="white" fill-opacity="0.92"/>
+          <text x="408" y="354" font-family="'DM Mono',monospace" font-size="10" fill="#0b1628" text-anchor="middle">MongoDB</text>
+        </g>
+        <g style="animation:float2 8s ease-in-out infinite 0.6s">
+          <rect x="20" y="304" width="80" height="28" rx="4" fill="white" fill-opacity="0.92"/>
+          <text x="60" y="322" font-family="'DM Mono',monospace" font-size="10" fill="#0b1628" text-anchor="middle">architecture</text>
+        </g>
+        <g style="animation:float1 6.5s ease-in-out infinite 2.2s">
+          <rect x="148" y="396" width="62" height="26" rx="4" fill="#c9a84c" fill-opacity="0.95"/>
+          <text x="179" y="413" font-family="'DM Mono',monospace" font-size="10" fill="#0b1628" text-anchor="middle">AWS</text>
+        </g>
+        <g style="animation:float2 5.2s ease-in-out infinite 1.6s">
+          <rect x="262" y="56" width="80" height="26" rx="4" fill="#0b1628" fill-opacity="0.82"/>
+          <text x="302" y="73" font-family="'DM Mono',monospace" font-size="10" fill="#c9a84c" text-anchor="middle">TypeScript</text>
+        </g>
+        <g style="animation:float1 7s ease-in-out infinite 0.4s">
+          <rect x="54" y="76" width="76" height="26" rx="4" fill="#0b1628" fill-opacity="0.78"/>
+          <text x="92" y="93" font-family="'DM Mono',monospace" font-size="10" fill="#c9a84c" text-anchor="middle">CSS</text>
+        </g>
+        <g style="animation:float2 6.2s ease-in-out infinite 1s">
+          <rect x="340" y="400" width="92" height="26" rx="4" fill="#0b1628" fill-opacity="0.78"/>
+          <text x="386" y="417" font-family="'DM Mono',monospace" font-size="10" fill="#c9a84c" text-anchor="middle">Code review</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="section-inner">
+    <div class="section-label reveal">About Me</div>
+    <div class="about-grid">
+      <div class="reveal">
+        <h2 class="about-h2">Driven by<br/><em>craft</em> &amp; clarity.</h2>
+        <p class="about-p">I'm a full-stack engineer with 2+ years building scalable products for startups and enterprise clients. I approach every project as a partnership — understanding business goals deeply before writing a single line of code.</p>
+        <p class="about-p">My philosophy: clean architecture, thoughtful APIs, and interfaces that feel effortless. I care about the details others overlook.</p>
+        <div style="margin-top:2.25rem">
+          <a href="#" class="btn" style="background:transparent;color:rgba(255,255,255,0.7);border:1px solid rgba(201,168,76,0.3);display:inline-flex">Download CV &rarr;</a>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="stat-grid">
+          <div class="stat-box"><div class="stat-num">2+</div><div class="stat-lbl">Years experience</div></div>
+          <div class="stat-box"><div class="stat-num">10+</div><div class="stat-lbl">Projects shipped</div></div>
+          <div class="stat-box"><div class="stat-num">8</div><div class="stat-lbl">Happy clients</div></div>
+          <div class="stat-box"><div class="stat-num">&#8734;</div><div class="stat-lbl">Bugs squashed</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <svg style="position:absolute;right:-60px;top:-60px;opacity:0.045;pointer-events:none" width="420" height="420" viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="210" cy="210" r="195" fill="none" stroke="#c9a84c" stroke-width="1"/>
+    <circle cx="210" cy="210" r="155" fill="none" stroke="#c9a84c" stroke-width="0.5" stroke-dasharray="4 7"/>
+    <circle cx="210" cy="210" r="110" fill="none" stroke="#c9a84c" stroke-width="1"/>
+    <circle cx="210" cy="210" r="68" fill="none" stroke="#c9a84c" stroke-width="0.5" stroke-dasharray="3 6"/>
+    <line x1="15" y1="210" x2="405" y2="210" stroke="#c9a84c" stroke-width="0.5"/>
+    <line x1="210" y1="15" x2="210" y2="405" stroke="#c9a84c" stroke-width="0.5"/>
+  </svg>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- SKILLS — now CREAM background -->
+<section class="section" id="skills">
+  <div class="section-inner">
+    <div class="section-label reveal">Expertise</div>
+    <h2 class="skills-h2 reveal">Tools &amp; technologies.</h2>
+    <div class="skills-wrap reveal">
+      <div class="skill-col">
+        <div class="skill-col-title">Frontend</div>
+        <ul><li>TypeScript</li><li>CSS / Tailwind</li><li>React Native</li></ul>
+      </div>
+      <div class="skill-col">
+        <div class="skill-col-title">Backend</div>
+        <ul><li>Python / FastAPI</li></ul>
+      </div>
+      <div class="skill-col">
+        <div class="skill-col-title">Data &amp; Infra</div>
+        <ul><li>PostgreSQL / MySQL</li><li>MongoDB</li><li>AWS / GCP / Azure</li></ul>
+      </div>
+      <div class="skill-col">
+        <div class="skill-col-title">Practices</div>
+        <ul><li>System architecture</li><li>TDD &amp; BDD</li><li>CI/CD pipelines</li><li>Code review</li><li>Agile / Scrum</li><li>Open source</li></ul>
+      </div>
+    </div>
+
+    <!-- Skill bars — adapted for light background -->
+    <div style="display:flex;justify-content:center;margin-top:4rem" class="reveal reveal-delay-2">
+      <svg viewBox="0 0 620 130" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:620px">
+        <defs>
+          <linearGradient id="barG" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#c9a84c"/>
+            <stop offset="100%" stop-color="#e8c97a"/>
+          </linearGradient>
+        </defs>
+        <g font-family="'DM Mono',monospace" font-size="10" letter-spacing="0.08em">
+          <text x="0" y="14" fill="#3a4f6e">Frontend</text>
+          <rect x="100" y="5" width="400" height="6" rx="3" fill="rgba(11,22,40,0.1)"/>
+          <rect x="100" y="5" width="380" height="6" rx="3" fill="url(#barG)"/>
+          <text x="512" y="14" fill="#c9a84c">95%</text>
+
+          <text x="0" y="44" fill="#3a4f6e">Backend</text>
+          <rect x="100" y="35" width="400" height="6" rx="3" fill="rgba(11,22,40,0.1)"/>
+          <rect x="100" y="35" width="352" height="6" rx="3" fill="url(#barG)"/>
+          <text x="512" y="44" fill="#c9a84c">88%</text>
+
+          <text x="0" y="74" fill="#3a4f6e">DevOps</text>
+          <rect x="100" y="65" width="400" height="6" rx="3" fill="rgba(11,22,40,0.1)"/>
+          <rect x="100" y="65" width="308" height="6" rx="3" fill="url(#barG)"/>
+          <text x="512" y="74" fill="#c9a84c">77%</text>
+
+          <text x="0" y="104" fill="#3a4f6e">Sys Design</text>
+          <rect x="100" y="95" width="400" height="6" rx="3" fill="rgba(11,22,40,0.1)"/>
+          <rect x="100" y="95" width="364" height="6" rx="3" fill="url(#barG)"/>
+          <text x="512" y="104" fill="#c9a84c">91%</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- CONTACT — now NAVY-MID background -->
+<section class="section" id="contact">
+  <div class="section-inner">
+    <div class="section-label reveal">Contact</div>
+    <div class="contact-card reveal">
+      <!-- deco rings adapted for light card -->
+      <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.08;pointer-events:none" viewBox="0 0 720 380" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="620" cy="40" r="230" fill="none" stroke="#c9a84c" stroke-width="0.75" stroke-dasharray="5 8"/>
+        <circle cx="620" cy="40" r="170" fill="none" stroke="#c9a84c" stroke-width="0.5"/>
+        <circle cx="100" cy="340" r="160" fill="none" stroke="#c9a84c" stroke-width="0.5" stroke-dasharray="4 7"/>
+        <circle cx="100" cy="340" r="100" fill="none" stroke="#c9a84c" stroke-width="0.4"/>
+      </svg>
+      <div class="contact-top">
+        <div class="contact-eyebrow">Open to opportunities</div>
+        <div class="contact-h">Let's build something<br/><em>extraordinary.</em></div>
+        <p class="contact-sub">Available for full-time roles, freelance contracts, and meaningful collaborations.</p>
+        <div class="contact-btns">
+          <a href="mailto:anjalniroula16@gmail.com" class="btn btn-navy">anjalniroula16@gmail.com &rarr;</a>
+          <a href="https://github.com" target="_blank" class="btn btn-outline-navy">GitHub &#8599;</a>
+          <a href="https://linkedin.com" target="_blank" class="btn btn-outline-navy">LinkedIn &#8599;</a>
+        </div>
+      </div>
+      <div class="contact-bar">
+        <a href="#">Twitter / X</a>
+        <a href="#">GitHub</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Resume PDF</a>
+        <a href="#">Dribbble</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Anjal Niroula <br> mobile: 9863562287</span>
+  <span class="footer-copy">&copy; 2026 &mdash; All rights reserved</span>
+</footer>
+
+<script>
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('up'); ro.unobserve(e.target); }});
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+const glow = document.getElementById('glow');
+document.addEventListener('mousemove', e => {
+  glow.style.left = e.clientX + 'px';
+  glow.style.top = e.clientY + 'px';
+});
+</script>
+</body>
+</html>
